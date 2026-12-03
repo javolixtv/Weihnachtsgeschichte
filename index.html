@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das größte Weihnachtsgeschenk</title>
+<style>
+:root{--rose:#f8c8d8;--pink:#e98aab;--deep:#a63d63;--gold:#d4af37;--fir:#2f6b4f;--ink:#4a2433;--paper:#fffafb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;
+background:linear-gradient(170deg,#ffeef3,#fbd9e5 50%,#f7c6d8) fixed;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+/* Lichterkette */
+.lights{position:fixed;top:0;left:0;right:0;height:52px;display:flex;justify-content:space-around;z-index:3;pointer-events:none;
+border-top:2px solid #c9ced6;border-radius:0 0 50% 50%/0 0 14px 14px;padding-top:env(safe-area-inset-top)}
+.lights i{width:11px;height:17px;margin-top:6px;border-radius:50% 50% 55% 55%;animation:glow 2.6s ease-in-out infinite}
+.lights i:nth-child(4n+1){background:#ffd86b;color:#ffd86b}.lights i:nth-child(4n+2){background:#fff;color:#fff}
+.lights i:nth-child(4n+3){background:#ff9ec0;color:#ff9ec0}.lights i:nth-child(4n){background:#bfe3cf;color:#bfe3cf}
+.lights i:nth-child(odd){animation-delay:-1.3s}.lights i:nth-child(3n){animation-delay:-.7s}
+@keyframes glow{0%,100%{opacity:.45;box-shadow:0 0 4px 1px currentColor}50%{opacity:1;box-shadow:0 0 14px 5px currentColor}}
+/* Layout */
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:84px 20px 60px}
+header{text-align:center;margin-bottom:10px}
+.trees{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.trees svg{display:block}
+h1{margin:10px 0 4px;font-weight:normal;font-size:clamp(1.9rem,7vw,2.9rem);line-height:1.2;color:var(--deep)}
+.card{background:rgba(255,250,251,.88);border:1px solid rgba(212,175,55,.55);border-radius:18px;
+padding:clamp(20px,5vw,38px);box-shadow:0 8px 30px rgba(166,61,99,.15)}
+p{margin:0 0 1.15em;font-size:clamp(1.05rem,2.6vw,1.2rem);line-height:1.85}
+.sep{display:flex;align-items:center;justify-content:center;gap:12px;margin:1.6em 0;color:var(--gold)}
+.sep::before,.sep::after{content:"";height:1px;width:22%;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sep svg{width:26px;height:34px}
+.key{font-style:italic;color:var(--deep);text-align:center}
+.fin{background:#fff;border-left:4px solid var(--gold);padding:14px 18px;border-radius:8px}
+.greet{text-align:center;font-size:1.35rem;color:var(--deep);margin:1.4em 0 .4em}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none;opacity:.9}}
+</style>
+</head>
+<body>
+<!-- Wiederverwendbarer Tannenbaum -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t" viewBox="0 0 40 54">
+<path d="M20 5 L32 22 H26 L36 36 H28 L40 50 H0 L12 36 H4 L14 22 H8Z" fill="#2f6b4f"/>
+<rect x="17" y="50" width="6" height="4" fill="#7a4b2a"/><circle cx="20" cy="4" r="3.2" fill="#d4af37"/>
+<circle cx="15" cy="30" r="1.6" fill="#ff9ec0"/><circle cx="25" cy="42" r="1.6" fill="#ffd86b"/><circle cx="12" cy="45" r="1.4" fill="#fff"/></symbol></svg>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<main>
+<header>
+<div class="trees"><svg width="30" height="40"><use href="#t"/></svg><svg width="46" height="62"><use href="#t"/></svg><svg width="30" height="40"><use href="#t"/></svg></div>
+<h1>⭐ Das größte Weihnachtsgeschenk</h1>
+</header>
+<article class="card">
+<p>Es war der 23. Dezember, und in dem kleinen Dorf Himmelsruh herrschte das übliche Weihnachtschaos.</p>
+<p>In der Bäckerei brannten die ersten Plätzchen an, im Pfarrhaus suchte Pfarrer Johannes verzweifelt seine Predigt, und bei Familie Schneider war der Weihnachtsbaum schief.</p>
+<p>„Der steht doch gerade!“, behauptete Vater Thomas und trat drei Schritte zurück.</p>
+<p>„Papa, der Baum lehnt sich mehr als Onkel Herbert nach dem dritten Glühwein“, bemerkte seine zwölfjährige Tochter Emma.</p>
+<p>Da musste sogar Oma Hildegard lachen.</p>
+<p>Doch so richtig weihnachtliche Stimmung wollte sich in diesem Jahr nicht einstellen. Mama war gestresst, Papa hatte noch nicht alle Geschenke besorgt, und Emma fand Weihnachten sowieso ziemlich überbewertet.</p>
+<p>„Jedes Jahr dasselbe“, murmelte sie. „Geschenke, Essen, Kirche, Geschenke. Wo bleibt da eigentlich das Besondere?“</p>
+<p>Oma Hildegard, die gerade eine Kerze anzündete, schaute sie liebevoll an.</p>
+<p>„Vielleicht suchen wir das Besondere manchmal an den falschen Stellen.“</p>
+<p>Emma verdrehte die Augen. Oma hatte immer solche Sätze auf Lager.</p>
+<div class="sep"><svg><use href="#t"/></svg></div>
+<p>Am Heiligabend machte sich die Familie auf den Weg zur Christmette. Es schneite leicht, die Straßen waren festlich beleuchtet, und aus den Häusern duftete es nach Plätzchen und Tannengrün.</p>
+<p>Vor der Kirche saß ein älterer Mann auf einer Bank. Er trug einen viel zu dünnen Mantel und hielt eine kleine Tasche fest umklammert.</p>
+<p>„Guten Abend“, sagte Oma Hildegard und blieb stehen.</p>
+<p>Der Mann lächelte zaghaft. „Guten Abend. Ich wollte eigentlich auch in die Kirche, aber ich bin wohl etwas zu früh.“</p>
+<p>„Dann kommen Sie doch mit uns“, sagte Oma.</p>
+<p>Der Mann zögerte. „Ich möchte nicht stören.“</p>
+<p>„Ach was“, antwortete Papa Thomas. „Bei uns stört höchstens der Weihnachtsbaum. Und der bleibt zu Hause.“</p>
+<p>Der Mann lachte zum ersten Mal an diesem Abend.</p>
+<p>In der Kirche war es warm. Die Orgel spielte „Stille Nacht“, und die Kerzen tauchten alles in ein goldenes Licht. Emma saß neben dem fremden Mann und bemerkte, dass er leise mitsang.</p>
+<p>Als der Pfarrer die Weihnachtsgeschichte vorlas, hörte Emma besonders aufmerksam zu.</p>
+<p>Maria und Josef, die keinen Platz in der Herberge fanden. Das Kind in der Krippe. Die Hirten, die als Erste die frohe Botschaft hörten.</p>
+<p>„Gott kommt nicht in einem Palast zur Welt“, sagte der Pfarrer in seiner Predigt. „Er kommt ganz klein und unscheinbar. Weil er uns nahe sein möchte. Nicht nur den Reichen, den Erfolgreichen oder den Glücklichen. Sondern uns allen.“</p>
+<p>Emma schaute zum Kind in der Krippe.</p>
+<p>Vielleicht, dachte sie, war Weihnachten tatsächlich mehr als Geschenke und gutes Essen.</p>
+<div class="sep"><svg><use href="#t"/></svg></div>
+<p>Nach dem Gottesdienst lud Oma den fremden Mann mit nach Hause ein. Er stellte sich als Herr Berger vor und erzählte, dass er seit einigen Wochen allein lebte. Seine Frau war im vergangenen Jahr gestorben, und dieses Weihnachten fiel ihm besonders schwer.</p>
+<p>Als sie zu Hause ankamen, rückte Emma wortlos einen Stuhl an den Tisch.</p>
+<p>„Hier, Herr Berger. Der Platz ist frei.“</p>
+<p>Während des Essens wurde viel erzählt und gelacht. Herr Berger entpuppte sich als begnadeter Witzeerzähler, auch wenn seine Witze gelegentlich so alt waren, dass selbst die Weihnachtskrippe sie vermutlich schon kannte.</p>
+<p>Nach dem Essen verteilte die Familie die Geschenke.</p>
+<p>Emma hatte für jeden etwas vorbereitet. Für Papa eine neue Tasse, für Mama ein selbst gestaltetes Fotoalbum und für Oma einen Schal.</p>
+<p>Für Herrn Berger hatte sie eigentlich nichts.</p>
+<p>Sie verschwand kurz in ihrem Zimmer und kam mit einem kleinen Päckchen zurück.</p>
+<p>„Das ist für Sie“, sagte sie.</p>
+<p>Herr Berger öffnete es vorsichtig. Darin lag ein selbst gebastelter Stern aus goldenem Papier.</p>
+<p>„Den habe ich heute Nachmittag gemacht. Sie können ihn an Ihr Fenster hängen. Dann wissen Sie, dass jemand an Sie denkt.“</p>
+<p>Herr Berger schluckte. Seine Augen wurden feucht.</p>
+<p>„Das ist das schönste Geschenk, das ich seit Langem bekommen habe.“</p>
+<p>Emma wurde ein wenig rot.</p>
+<p>Oma Hildegard legte ihr eine Hand auf die Schulter und flüsterte: „Siehst du? Manchmal ist das größte Geschenk nicht das, was unter dem Weihnachtsbaum liegt, sondern das, was wir einander schenken.“</p>
+<div class="sep"><svg><use href="#t"/></svg></div>
+<p>Später, als Herr Berger sich verabschiedet hatte, saß Emma noch eine Weile vor dem Fenster. Der goldene Stern, den sie für sich selbst gebastelt hatte, lag nun nicht mehr auf ihrem Schreibtisch.</p>
+<p>Draußen schneite es weiter. Der Weihnachtsbaum im Wohnzimmer stand übrigens immer noch schief.</p>
+<p>„Papa?“, rief Emma.</p>
+<p>„Ja, mein Schatz?“</p>
+<p>„Ich glaube, ich habe verstanden, worum es an Weihnachten geht.“</p>
+<p>Papa lächelte. „Und worum?“</p>
+<p>„Darum, dass Gott uns seinen Sohn geschenkt hat. Und dass wir dieses Geschenk weitergeben sollen. Durch Liebe, Zeit und Aufmerksamkeit.“</p>
+<p>Papa nickte gerührt.</p>
+<p>Dann fügte Emma hinzu: „Aber nächstes Jahr kaufen wir trotzdem einen künstlichen Baum. Der kann wenigstens nicht schief stehen.“</p>
+<p>Aus der Küche hörte man Oma lachen.</p>
+<p>Und irgendwo zwischen Kerzenschein, Plätzchenduft und einem etwas schiefen Weihnachtsbaum wurde es ganz still und friedlich.</p>
+<div class="sep"><svg><use href="#t"/></svg></div>
+<p class="key">Denn an diesem Abend hatte eine Familie etwas entdeckt, das kein Geschäft der Welt verkaufen konnte:</p>
+<p class="fin">Das Wunder von Weihnachten ist nicht, dass wir uns gegenseitig Geschenke machen. Das Wunder ist, dass Gott uns zuerst beschenkt hat – mit seiner Liebe, die in Jesus Christus Mensch geworden ist.</p>
+<p class="fin">Und manchmal beginnt dieses Wunder ganz einfach damit, dass wir für einen Menschen einen Platz an unserem Tisch freimachen.</p>
+<p class="greet">Frohe und gesegnete Weihnachten! ❤️</p>
+<div class="trees"><svg width="26" height="35"><use href="#t"/></svg><svg width="38" height="52"><use href="#t"/></svg><svg width="26" height="35"><use href="#t"/></svg></div>
+</article>
+</main>
+<script>
+// Lichterkette: Anzahl der Glühbirnen passt sich der Breite an
+document.getElementById("lights").innerHTML="<i></i>".repeat(Math.max(8,Math.min(26,Math.floor(innerWidth/42))));
+// Sanfter Schneefall (auf Handys weniger Flocken, pausiert bei "weniger Bewegung")
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.getElementById("snow"),x=c.getContext("2d");let W,H;
+  const N=innerWidth<600?35:80,f=[];
+  const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener("resize",fit);
+  for(let i=0;i<N;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+1,v:Math.random()*.8+.4,o:Math.random()*6.28});
+  (function loop(){
+    x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.9)";
+    f.forEach(p=>{p.y+=p.v;p.o+=.01;p.x+=Math.sin(p.o)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
